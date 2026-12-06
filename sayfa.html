@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deprem Merkezi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>/*STIL*/</style>
+</head>
+<body>
+  <header>
+    <h1>🌐 Deprem Merkezi</h1>
+    <p>Deprem olunca önce hızlı P dalgası, ardından yavaş S dalgası gelir. Aradaki süre depremin ne kadar uzakta olduğunu söyler. Üç istasyonun uzaklığından çember çizip kesiştiği yeri bulayım.</p>
+    <p class="uyari-kucuk">Bu bir öğrenme aracıdır; gerçek bir deprem uyarısı ya da resmî ölçüm değildir. Resmî bilgi için yetkili kurumları takip et.</p>
+  </header>
+
+  <main>
+    <section class="sol">
+      <div class="kart">
+        <h2>İstasyonlar</h2>
+        <div class="tablo-kap">
+          <table class="istasyonlar">
+            <thead><tr><th>İstasyon</th><th>x (km)</th><th>y (km)</th><th>P (sn)</th><th>S (sn)</th><th>Genlik (mm)</th><th></th></tr></thead>
+            <tbody id="istasyonlar"></tbody>
+          </table>
+        </div>
+        <div class="dugmeler">
+          <button type="button" id="ekle" class="ikinci">+ İstasyon</button>
+          <button type="button" id="ornek" class="ikinci">Örnek koy</button>
+        </div>
+        <p class="not">x sağa, y aşağı doğru km. P ve S: dalgaların istasyona varış saniyesi (aynı saate göre). Genlik: sismograftaki en büyük salınım (milimetre).</p>
+      </div>
+
+      <div class="kart">
+        <h2>Kendin dene</h2>
+        <p class="not">Haritada bir yere tıkla; orada bir deprem olmuş gibi istasyonların kaydını üreteyim. Sonra hesabın gerçeği ne kadar bulduğuna bak.</p>
+        <div class="izgara">
+          <label>Büyüklük: <b id="mlYazi"></b><input type="range" id="ml" min="2" max="7" step="0.1"></label>
+          <label>Okuma hatası: <b id="gurYazi"></b><input type="range" id="gur" min="0" max="0.5" step="0.05"></label>
+        </div>
+      </div>
+
+      <div class="kart">
+        <h2>Büyüklük ne demek?</h2>
+        <div id="karsilastir"></div>
+      </div>
+    </section>
+
+    <section class="sag">
+      <div class="kart ozet" id="ozet"></div>
+      <div class="kart">
+        <h2>Harita</h2>
+        <div id="harita"></div>
+      </div>
+      <div class="kart">
+        <h2>Kayıtlar</h2>
+        <div id="kayitlar"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">/*BETIK*/</script>
+</body>
+</html>

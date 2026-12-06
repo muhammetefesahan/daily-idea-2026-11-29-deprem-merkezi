@@ -10,7 +10,7 @@ Aklıma bu geldi: deprem olunca haberlerde birkaç dakika içinde "merkez üssü
 
 ## Ben nasıl kullanıyorum?
 
-1. Klasörde `python3 -m http.server 8000` komutunu çalıştırıp tarayıcıda `http://localhost:8000` adresini açıyorum. (`?ornek` eklersem 300 × 300 km'lik uydurma bir bölgede, dört istasyonlu bir deprem açılıyor.)
+1. `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor. (Adres çubuğundaki adresin sonuna `?ornek` eklersem 300 × 300 km'lik uydurma bir bölgede, dört istasyonlu bir deprem açılıyor.)
 2. **İstasyonlar** tablosuna her istasyonun yerini (km), P ve S dalgasının varış saniyesini ve sismograftaki en büyük genliği yazıyorum.
 3. Üstte merkez üssü, yerel büyüklük (ML), depremin oluş zamanı ve çemberlerin birbirine ne kadar uyduğu çıkıyor.
 4. **Harita** her istasyonun uzaklık çemberini, bulunan merkezi (yıldız) ve gerçek yeri (×) gösteriyor.
@@ -20,6 +20,7 @@ Aklıma bu geldi: deprem olunca haberlerde birkaç dakika içinde "merkez üssü
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 - `core.mjs` bütün hesabı yapıyor, `app.mjs` sadece ekranı çiziyor.
 - **Uzaklık:** S dalgası d/Vs, P dalgası d/Vp saniyede gelir. Aradaki fark Δt = d/Vs − d/Vp olduğundan d = Δt · Vp·Vs / (Vp − Vs). Kabuk için Vp = 6 km/sn ve Vs = 3,5 km/sn alınca her saniyelik fark **8,4 km** ediyor.
 - **Merkez üssü:**
